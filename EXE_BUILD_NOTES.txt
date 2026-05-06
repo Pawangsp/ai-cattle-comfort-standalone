@@ -1,0 +1,84 @@
+AI Agent - Cattle Comfort Alert System
+EXE Build Notes
+
+Packaging copy location
+- C:\Users\MSI-PC\Desktop\AI_Cattle_Comfort_EXE
+
+What was packaged
+- Main app: AGCODE2.PY
+- Build type: windowed PyInstaller onedir bundle for Windows
+- Preserved app areas: Tkinter GUI, Demo Mode, ESP32 serial mode, live graph, CSV save, voice alerts, and ML comfort prediction
+
+Runtime files included in the final app bundle
+- AI_Cattle_Comfort_Alert_System.exe
+- _internal\\... PyInstaller runtime files
+- cattle_comfort_decision_tree.joblib
+- ml_training_data_sample.csv
+- circuit_diagram.jpg
+- circuit_diagram.svg
+- Bundled Python runtime and required libraries such as tkinter, matplotlib, numpy, scipy, scikit-learn, joblib, pyserial, and pyttsx3
+
+What was changed in the copied folder only
+- AGCODE2.PY:
+  Added a PyInstaller-safe resource path helper so the packaged app can find runtime files from its own bundle.
+- AGCODE2.PY:
+  Changed the default CSV save folder logic to prefer Documents and fall back to the home folder if needed.
+- AI_Cattle_Comfort_Alert_System.spec:
+  Added a custom PyInstaller spec for a stable windowed build with TkAgg, bundled data files, and packaging exclusions for unrelated Qt modules.
+- Built one first-pass test bundle and one final lean release bundle.
+
+What was not changed
+- The original project folder was not modified.
+- The GUI layout, theme, styling, and project behavior were not redesigned.
+- No features were intentionally removed.
+
+Packaging method/tool used
+- Tool: PyInstaller
+- Method: custom spec file, onedir, windowed build
+- Spec file: AI_Cattle_Comfort_Alert_System.spec
+
+Exact successful packaging command used
+- pyinstaller --noconfirm --clean --distpath .\final_exe_lean --workpath .\pyinstaller_build_lean .\AI_Cattle_Comfort_Alert_System.spec
+- After the successful build, the output folder final_exe_lean was renamed to final_standalone_windows_app for clarity.
+
+Build/test folders created inside the packaging copy
+- test_build_first_pass
+  First successful but larger test build.
+- final_standalone_windows_app
+  Final verified release folder.
+- pyinstaller_build
+  First build work folder.
+- pyinstaller_build_lean
+  Final build work folder.
+
+Final EXE location
+- C:\Users\MSI-PC\Desktop\AI_Cattle_Comfort_EXE\final_standalone_windows_app\AI_Cattle_Comfort_Alert_System\AI_Cattle_Comfort_Alert_System.exe
+
+How to run the packaged app
+1. Copy the entire folder:
+   C:\Users\MSI-PC\Desktop\AI_Cattle_Comfort_EXE\final_standalone_windows_app\AI_Cattle_Comfort_Alert_System
+   to the target Windows PC.
+2. Keep AI_Cattle_Comfort_Alert_System.exe and the _internal folder together.
+3. Double-click AI_Cattle_Comfort_Alert_System.exe.
+
+Build verification completed on this PC
+- Source script compiled successfully with python -m py_compile.
+- The model file loaded successfully after installing scikit-learn in the build environment.
+- The packaged EXE launched successfully and stayed running until it was closed during the startup test.
+
+Known limitations / notes
+- This is a standalone onedir build, not a single-file exe. Do not move only the exe by itself.
+- The final app folder is large because scientific libraries are bundled.
+- Demo weather uses the Open-Meteo API and needs internet access.
+- Real-time mode still needs the wired ESP32 setup and the correct COM port.
+- If the target PC does not detect the ESP32 COM port, that PC may need the correct USB-to-serial driver for the board.
+- Voice alerts depend on Windows text-to-speech support on the target PC.
+- Windows SmartScreen may show a warning because the executable is unsigned.
+- Full end-to-end testing on another Windows PC is still recommended before final delivery.
+
+Optional cleanup
+- If you only want to keep the final release, you may later remove:
+  - test_build_first_pass
+  - pyinstaller_build
+  - pyinstaller_build_lean
+  after you are fully satisfied with the final build.

@@ -1,0 +1,67 @@
+AI Agent - Cattle Comfort Alert System
+Manual Test Checklist for Another Windows PC
+
+1. Copy the folder
+- Copy the entire folder:
+  final_standalone_windows_app\AI_Cattle_Comfort_Alert_System
+- Do not copy only the exe file.
+
+2. Keep files together
+- Confirm AI_Cattle_Comfort_Alert_System.exe and the _internal folder stay in the same folder.
+
+3. Launch the app
+- Double-click AI_Cattle_Comfort_Alert_System.exe.
+- If Windows SmartScreen appears, choose More info, then Run anyway.
+
+4. Confirm basic startup
+- The GUI window should open normally.
+- No missing file or missing DLL error should appear at startup.
+
+5. Check the dashboard
+- Confirm the main labels, buttons, status area, and graph are visible.
+- Confirm the app does not close by itself after startup.
+
+6. Test Demo Mode
+- Turn on Demo Mode.
+- Fetch or wait for demo weather data.
+- Confirm temperature, humidity, CO2, THI, and comfort output update on screen.
+- Confirm the live graph starts updating.
+
+7. Test ML prediction
+- Confirm the ML prediction/status area shows a result when valid readings are available.
+- Confirm there is no immediate model loading error.
+
+8. Test CSV saving
+- Click the Save CSV button.
+- Save a file to Desktop or Documents.
+- Confirm the CSV file is created and opens correctly.
+
+9. Test voice alerts
+- Enable voice alerts if the app has the control available.
+- Trigger or wait for a condition that causes an alert.
+- Confirm spoken output works on the target PC.
+
+10. Test ESP32 serial mode
+- Connect the wired ESP32 by USB.
+- If no COM port appears, install the correct USB-to-serial driver for that ESP32 board on the target PC.
+- Click Refresh Ports.
+- Select the correct COM port.
+- Click Connect.
+- Confirm live readings appear and the graph updates.
+
+11. Test disconnect handling
+- Disconnect the ESP32 or stop the serial session.
+- Confirm the app handles the disconnect without crashing.
+
+12. Final close/reopen test
+- Close the app normally.
+- Open it again.
+- Confirm it still starts correctly.
+
+If any problem appears, write down:
+- what step failed
+- any error message shown
+- whether Demo Mode works
+- whether ESP32 mode works
+- whether CSV save works
+- whether voice works
